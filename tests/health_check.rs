@@ -1,4 +1,3 @@
-use secrecy::ExposeSecret;
 use secrecy::Secret;
 use sqlx::{Connection, Executor, PgConnection, PgPool};
 use std::net::TcpListener;

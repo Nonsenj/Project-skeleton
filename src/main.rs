@@ -1,4 +1,3 @@
-use secrecy::ExposeSecret;
 use sqlx::PgPool;
 use std::net::TcpListener;
 use zero2prod::configuration::get_configuration;
@@ -17,11 +16,12 @@ async fn main() -> Result<(), std::io::Error> {
 
     //Panic if we can't read configuration
     let configuration = get_configuration().expect("Failed to read configuration.");
-    let connection_pool =
-        PgPool::connect_lazy_with(configuration.database.connect_options());
+    let connection_pool = PgPool::connect_lazy_with(configuration.database.connect_options());
     //Removed the hard-code port '8000' it's coming from our settings
-    let address = format!("{}:{}",
-	configuration.application.host, configuration.application.port);
+    let address = format!(
+        "{}:{}",
+        configuration.application.host, configuration.application.port
+    );
     let listener = TcpListener::bind(address)?;
 
     run(listener, connection_pool)?.await?;

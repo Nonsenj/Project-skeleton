@@ -37,4 +37,5 @@ serde-aux = "4"
 unicode-segmentation = "1"
 [dev-dependencies]
 reqwest = "0.12"
+claims = "0.7"
 

@@ -4,9 +4,9 @@ use unicode_segmentation::UnicodeSegmentation;
 pub struct SubscriberName(String);
 
 impl SubscriberName {
-    /// Return an instand of 'SubscriberName' if the input satisfies all
-    /// our Validation constraints.
-    ///	It panics otherwise.
+    ///    Return an instand of 'SubscriberName' if the input satisfies all
+    ///    our Validation constraints.
+    ///    It panics otherwise.
     pub fn parse(s: String) -> Result<SubscriberName, String> {
         let is_empty_whithspace = s.trim().is_empty();
         let is_too_long = s.graphemes(true).count() > 256;

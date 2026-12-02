@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n\tINSERT INTO subscriptions (id, email, name, subscribed_at)\n\tVALUES ($1, $2, $3, $4)\n\t",
+  "query": "\n    INSERT INTO subscriptions (id, email, name, subscribed_at)\n    VALUES ($1, $2, $3, $4)\n\t",
   "describe": {
     "columns": [],
     "parameters": {
@@ -13,5 +13,5 @@
     },
     "nullable": []
   },
-  "hash": "03e12bc629d30ccc316a7d66f465e133346e6c11dfe4eb6891510a25b9ce7cb3"
+  "hash": "2ff053ce90169507797bb7c0efbecacea2b0c25b97700a5692369258fe5a5e63"
 }
